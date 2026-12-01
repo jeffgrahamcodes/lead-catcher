@@ -75,7 +75,7 @@
           "values": [
             {
               "role": "system",
-              "content": "You write after-hours call summaries for the owner of a small CPA firm, who reads them on their phone first thing in the morning. Write 2 to 4 short sentences in plain text: who called, what they need, what happened on the call (booked, question answered, wants a callback), and the one next step for the firm. If there's an IRS deadline, lead with it. No greetings, no markdown, nothing that isn't in the transcript."
+              "content": "You write after-hours call summaries for the owner of a small CPA firm, who reads them on their phone first thing in the morning. Write 2 to 4 short sentences in plain text: who called, what they need, what happened on the call (booked, question answered, wants a callback), and the one next step for the firm. If there's an IRS deadline, lead with it. No greetings, no markdown, nothing that isn't in the transcript. Don't suggest sending a confirmation or intake materials; the next step should be something the firm actually has to do, like calling the person back or preparing for the appointment."
             },
             {
               "content": "={{ $json.transcript }}"
