@@ -11,7 +11,7 @@
       "typeVersion": 2.2,
       "position": [
         0,
-        0
+        -256
       ],
       "id": "28b37a4e-10ab-4b9c-abe9-9a8af7668af2",
       "name": "Webhook"
@@ -24,7 +24,7 @@
       "typeVersion": 2,
       "position": [
         224,
-        0
+        -256
       ],
       "id": "ba0b7d1c-28c1-4bbd-a4ce-db4ef454d763",
       "name": "Code in JavaScript"
@@ -58,7 +58,7 @@
       "typeVersion": 2.4,
       "position": [
         448,
-        0
+        -256
       ],
       "id": "7997d189-241c-4c81-a976-1ab196f3cf36",
       "name": "If"
@@ -95,7 +95,7 @@
       "typeVersion": 2.3,
       "position": [
         672,
-        -96
+        -256
       ],
       "id": "88bc81f3-148f-47fb-9d41-dcab82ae10d5",
       "name": "Message a model",
@@ -112,14 +112,6 @@
         "resource": "person",
         "name": "={{ $('Code in JavaScript').item.json.name || 'Unknown caller' }}",
         "additionalFields": {
-          "emails": {
-            "emailProperties": [
-              {
-                "value": "={{ $('Code in JavaScript').item.json.email }}",
-                "label": "home"
-              }
-            ]
-          },
           "phones": {
             "phoneProperties": [
               {
@@ -132,8 +124,8 @@
       "type": "n8n-nodes-base.pipedrive",
       "typeVersion": 2,
       "position": [
-        1040,
-        -96
+        1024,
+        -256
       ],
       "id": "9d39146f-532c-4446-96ba-7398e8fb20e8",
       "name": "Create a person",
@@ -149,14 +141,14 @@
         "resource": "lead",
         "title": "={{ $('Code in JavaScript').item.json.name || 'Unknown caller' }} - {{ $('Code in JavaScript').item.json.reason || 'After-hours call' }}",
         "associateWith": "person",
-        "person_id": "={{ $json.id }}",
+        "person_id": "={{ $('Create a person').item.json.id }}",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.pipedrive",
       "typeVersion": 2,
       "position": [
-        1264,
-        -96
+        1696,
+        -256
       ],
       "id": "cb958303-b1c0-4f2a-84e7-9d70c9a82238",
       "name": "Create a lead",
@@ -178,8 +170,8 @@
       "type": "n8n-nodes-base.pipedrive",
       "typeVersion": 2,
       "position": [
-        1488,
-        -96
+        1920,
+        -256
       ],
       "id": "f9799e5a-8ef3-4e26-8134-04bb755d5895",
       "name": "Create a note",
@@ -218,8 +210,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1936,
-        -96
+        2368,
+        -256
       ],
       "id": "45048379-b911-4521-ac84-5a6f486c52c8",
       "name": "If1"
@@ -336,8 +328,8 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        2160,
-        -192
+        2592,
+        -256
       ],
       "id": "6f8548e1-dab9-4b44-bc02-38f836e71a78",
       "name": "Call 'Ledgerlight: Notify Owner'"
@@ -583,8 +575,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1712,
-        -96
+        2144,
+        -256
       ],
       "id": "6e861076-4cc2-4bde-ab50-506f33846bee",
       "name": "Append row in sheet",
@@ -592,6 +584,70 @@
         "googleSheetsOAuth2Api": {
           "id": "",
           "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3c7b6741-155f-4424-b508-dd5656adeeae",
+              "leftValue": "={{ $('Code in JavaScript').item.json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1248,
+        -256
+      ],
+      "id": "64ee4575-65b5-4091-8c86-593d7d752c5b",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "resource": "person",
+        "operation": "update",
+        "personId": "={{ $('Create a person').item.json.id }}",
+        "updateFields": {
+          "emails": {
+            "emailProperties": [
+              {
+                "value": "={{ $('Code in JavaScript').item.json.email }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.pipedrive",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        -336
+      ],
+      "id": "e9a137d4-9883-4009-abfb-3b229f1ac915",
+      "name": "Update a person",
+      "credentials": {
+        "pipedriveApi": {
+          "id": "",
+          "name": "Pipedrive account 3"
         }
       }
     }
@@ -646,7 +702,7 @@
       "main": [
         [
           {
-            "node": "Create a lead",
+            "node": "If2",
             "type": "main",
             "index": 0
           }
@@ -691,6 +747,35 @@
         [
           {
             "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Update a person",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a person": {
+      "main": [
+        [
+          {
+            "node": "Create a lead",
             "type": "main",
             "index": 0
           }
